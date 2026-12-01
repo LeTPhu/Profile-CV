@@ -138,7 +138,8 @@ module.exports = async (browser, baseURL) => {
     assert.equal(await page.locator("#preview-projects .entry").count(), 7);
     assert.equal(await page.locator("#preview-awards-sidebar .award-row").count(), 6);
     await page.evaluate(() => document.fonts.ready);
-    await page.pdf({ path: path.join(output, "certifications-cv-" + lang + ".pdf"), format: "A4", printBackground: true, preferCSSPageSize: true });
+    const pdf = await page.pdf({ path: path.join(output, "certifications-cv-" + lang + ".pdf"), format: "A4", printBackground: true, preferCSSPageSize: true });
+    assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length, 2, "Published CV fits two A4 pages: " + lang);
     await page.setViewportSize({ width: 390, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, "A4 mobile " + lang);
   }
