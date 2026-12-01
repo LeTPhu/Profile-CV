@@ -18,6 +18,10 @@ module.exports = async (browser, baseURL) => {
   assert.deepEqual(Model.validate(data), []);
   assert.equal(data.certifications.length, 2);
   assert.deepEqual(data.certifications.map(c => c.id), ["gemini-certified-educator", "gemini-certified-student-university"]);
+  assert.deepEqual(data.certifications[1].title, {
+    vi: "Gemini Certified Student (University)",
+    en: "Gemini Certified Student (University)",
+  });
   assert.equal(data.certificates.length, 5, "Existing competition evidence stays separate");
   assert.equal(data.awards.length, 6);
   assert.equal(data.projects.length, 7);
